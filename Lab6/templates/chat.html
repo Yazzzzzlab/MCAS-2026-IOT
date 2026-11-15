@@ -12,7 +12,7 @@
     >
 
     <title>
-        Lab6 Gemini Chat
+        Lab6 {{ bot_name or "Gemini" }} Chat
     </title>
 
     <link
@@ -30,7 +30,7 @@
     <div>
 
         <strong>
-            Lab6 Gemini Chat
+            Lab6 {{ bot_name or "Gemini" }} Chat
         </strong>
 
         <span class="user">
@@ -64,7 +64,7 @@
     >
 
         <div class="message ai">
-            Gemini：你好，請輸入問題。
+            {{ bot_name or "Gemini" }}：你好，請輸入問題。
         </div>
 
     </section>
@@ -104,6 +104,10 @@
 
 </main>
 
+
+<script>
+    const BOT_NAME = {{ (bot_name or "Gemini") | tojson }};
+</script>
 
 <script
     src="{{ url_for('static',
