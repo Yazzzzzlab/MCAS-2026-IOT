@@ -1,5 +1,4 @@
-import numpy as np 
-from sklearn import sklearn
+import numpy as np
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -12,7 +11,29 @@ Your work
 去除掉無意義的特徵類別 (customer_id)
 標準化特徵 (StandardScaler)
 '''
-# pre_data = ...
+# 非數值型資料轉成數值型資料
+country = data[:, 2]
+gender = data[:, 3]
+# country 沒有大小順序，用 one-hot 拆成 3 個 0/1 欄位
+country_onehot = np.column_stack([
+    (country == "France").astype(float),
+    (country == "Germany").astype(float),
+    (country == "Spain").astype(float),
+])
+# gender: Male=1, Female=0
+gender_num = (gender == "Male").astype(float)
+
+# 去除掉無意義的特徵 customer_id (第 0 欄)，第 11 欄 churn 是答案
+numeric = data[:, [1, 4, 5, 6, 7, 8, 9, 10]].astype(float)
+
+x = np.column_stack([numeric, country_onehot, gender_num])
+y = data[:, 11].astype(float)
+
+# 標準化特徵
+scaler = StandardScaler()
+x = scaler.fit_transform(x)
+
+pre_data = np.column_stack([x, y])
 
 np.savetxt("Bank_Customer_Preprocessed.csv", pre_data, delimiter=",")
 
@@ -26,6 +47,8 @@ Your work
 切割 data 為 x_train, x_test, y_train, y_test
 請學習 train_test_split 的使用方法
 '''
+# 70% 訓練、30% 測試，固定 random_state 讓結果可重現
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.3, random_state=42)
 
 # 使用訓練集來訓練我們的分類器
 clf.fit(x_train, y_train)
